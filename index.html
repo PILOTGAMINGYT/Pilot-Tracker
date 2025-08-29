@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Location Tracker</h1>
+            <p>Track your current location and view it on an interactive map</p>
+        </header>
+
+        <div class="controls">
+            <button id="getLocationBtn" class="btn primary">📍 Get My Location</button>
+            <button id="watchLocationBtn" class="btn secondary">👁️ Watch Location</button>
+            <button id="stopWatchingBtn" class="btn danger" disabled>⏹️ Stop Watching</button>
+            <button id="shareLocationBtn" class="btn success" disabled>🔗 Share Location</button>
+            <button id="clearHistoryBtn" class="btn warning">🗑️ Clear History</button>
+        </div>
+
+        <div class="status-panel">
+            <div class="status-item">
+                <span class="label">Status:</span>
+                <span id="status" class="value">Ready</span>
+            </div>
+            <div class="status-item">
+                <span class="label">Accuracy:</span>
+                <span id="accuracy" class="value">-</span>
+            </div>
+            <div class="status-item">
+                <span class="label">Last Updated:</span>
+                <span id="lastUpdated" class="value">-</span>
+            </div>
+        </div>
+
+        <div class="location-info">
+            <div class="info-card">
+                <h3>📍 Current Location</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Latitude:</span>
+                        <span id="latitude" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Longitude:</span>
+                        <span id="longitude" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Altitude:</span>
+                        <span id="altitude" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Speed:</span>
+                        <span id="speed" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Heading:</span>
+                        <span id="heading" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Address:</span>
+                        <span id="address" class="value">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sharing-section">
+            <div class="info-card">
+                <h3>🔗 Location Sharing</h3>
+                <div class="sharing-controls">
+                    <input type="text" id="shareLink" class="share-input" placeholder="Share link will appear here..." readonly>
+                    <button id="copyLinkBtn" class="btn copy-btn" disabled>📋 Copy Link</button>
+                </div>
+                <p class="sharing-info">Share your location with others. When someone opens your link, you'll see their location here.</p>
+            </div>
+        </div>
+
+        <div class="visitors-section">
+            <div class="info-card">
+                <h3>👥 People Who Opened Your Link</h3>
+                <div id="visitorsList" class="visitors-list">
+                    <p class="no-visitors">No visitors yet. Share your location link to see who visits!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <h3>🗺️ Interactive Map</h3>
+            <div class="map-legend">
+                <span class="legend-item"><span class="legend-marker your-location"></span> Your Location</span>
+                <span class="legend-item"><span class="legend-marker visitor-location"></span> Visitors</span>
+            </div>
+            <div id="map"></div>
+        </div>
+
+        <div class="history-section">
+            <h3>📋 Location History</h3>
+            <div id="locationHistory" class="history-list">
+                <p class="no-history">No location history yet. Click "Get My Location" to start tracking.</p>
+            </div>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;">
+            <span class="error-icon">⚠️</span>
+            <span id="errorText"></span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
